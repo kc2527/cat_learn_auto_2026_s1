@@ -20,15 +20,14 @@ dir_data_eeg = '/Users/kayla/Desktop/KC/university/2026/projects/cat_learn_auto_
 f = os.path.join(dir_data_eeg, 'P268_eeg_5.bdf')
 montage = mne.channels.make_standard_montage('biosemi64')
 
-raw_scalp_channels = [f"A{i}" for i in range(1, 33)] + [f"B{i}" for i in range(1, 33)]
-
 #  mne tutorial -- artefact detection
 raw = mne.io.read_raw_bdf(f, preload=True)
 raw.crop(0, 900).load_data()
 
 # BioSemi BDF can mark auxiliary sensors as EEG by default.
 # Re-label these so plotting/processing only uses scalp EEG unless explicitly requested.
-raw.set_channel_types({ch: "eeg" for ch in raw_scalp_channels}, on_unit_change="ignore")
+raw_scalp_channels = [f"A{i}" for i in range(1, 33)] + [f"B{i}" for i in range(1, 33)]
+
 aux_channel_types = {}
 for channel_name in raw.ch_names:
     if channel_name != "Status" and channel_name not in raw_scalp_channels:
@@ -40,10 +39,6 @@ ssp_projectors = raw.info['projs']
 raw.del_proj()
 
 eeg_channels = mne.pick_types(raw.info, eeg=True)
-if len(eeg_channels) == 0:
-    raise RuntimeError(
-        "No EEG channels found. Restart from a fresh raw object and run channel-typing before plotting."
-    )
 raw.plot(
     duration=30,
     order=eeg_channels,
@@ -57,7 +52,6 @@ fig = raw.compute_psd(tmax=np.inf, fmax=250).plot(
     average=True, amplitude=False, picks="data", exclude="bads"
 )
 plt.show()
-
 
 # %% from jordan's code
 # import
@@ -94,13 +88,10 @@ bads = np.unique(np.concatenate((bad, bad_idx)))
 # marking as bad
 raw.info['bads'] = bads.tolist()
 
-eeg_channels = mne.pick_types(raw.info, eeg=True)
-if len(eeg_channels) == 0:
-    raise RuntimeError("No EEG channels found to plot after preprocessing.")
 raw.plot(
     duration=30,
-    order=eeg_channels,
-    n_channels=min(len(eeg_channels), 32),
+    order=raw.ch_names,
+    n_channels=min(len(raw.ch_names), 32),
     scalings="auto",
     remove_dc=False,
     title="Scalp EEG sanity check (first 900 s)",
