@@ -6,3 +6,4 @@ matplotlib
 pandas
 neurokit2
 mne-icalabel
+ipympl
