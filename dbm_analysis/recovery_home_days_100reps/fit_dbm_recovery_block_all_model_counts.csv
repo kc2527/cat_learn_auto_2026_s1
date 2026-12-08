@@ -1,0 +1,6 @@
+true_model,nll_bias_guess,nll_gcc_eq_0,nll_gcc_eq_2,nll_glc_0,nll_glc_1,nll_rand_guess,nll_unix_0,nll_unix_1,nll_uniy_0
+nll_bias_guess,89,0,0,0,0,10,1,0,0
+nll_gcc_eq_2,19,0,1648,167,0,19,0,141,6
+nll_glc_0,0,0,108,23957,0,5,0,28,2
+nll_rand_guess,4,0,0,0,0,196,0,0,0
+nll_unix_1,2,10,11,13,5,1,0,1658,0

@@ -7,5 +7,9 @@ __pycache__/
 *.pyc
 *.swp
 
-*.bdf
-*.fif
+# Keep raw and generated EEG signal data out of Git.
+/eeg/eeg_data/
+/eeg/cleaned_simulated_data/
+*.[bB][dD][fF]
+*.[fF][iI][fF]
+*.[fF][iI][fF].gz

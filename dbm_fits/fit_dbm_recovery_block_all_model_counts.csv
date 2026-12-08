@@ -1,0 +1,12 @@
+true_model,nll_bias_guess,nll_gcc_eq_0,nll_gcc_eq_1,nll_gcc_eq_2,nll_gcc_eq_3,nll_glc_0,nll_glc_1,nll_rand_guess,nll_unix_0,nll_unix_1,nll_uniy_0,nll_uniy_1
+nll_bias_guess,48,0,0,0,0,0,0,17,5,1,0,1
+nll_gcc_eq_0,0,13,0,0,0,0,2,0,0,0,0,1
+nll_gcc_eq_1,0,0,15,0,0,0,0,1,0,0,0,0
+nll_gcc_eq_2,0,0,0,129,0,9,0,4,0,10,0,0
+nll_glc_0,0,0,0,38,0,1419,0,4,0,17,0,0
+nll_glc_1,2,4,8,0,0,0,106,0,6,2,0,4
+nll_rand_guess,12,0,0,0,1,0,0,188,1,0,2,0
+nll_unix_0,1,0,1,0,0,1,1,0,6,0,0,0
+nll_unix_1,2,1,0,4,0,7,4,5,0,187,0,0
+nll_uniy_0,0,0,0,0,0,0,0,0,0,0,10,0
+nll_uniy_1,1,2,0,0,0,0,0,0,0,0,0,11

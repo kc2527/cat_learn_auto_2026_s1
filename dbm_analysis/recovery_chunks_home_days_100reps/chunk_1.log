@@ -1,0 +1,4 @@
+Excluding incomplete at-home sessions: {(2, 1): 262}
+Loaded 281 complete at-home sessions; skipped 34 files.
+Total groups=281, chunk_index=1, num_chunks=3, groups_in_chunk=94, n_reps=100, block=all
+Wrote chunk results to: recovery_chunks_home_days_100reps/fit_dbm_recovery_block_all_chunk_0001_of_0003.csv
